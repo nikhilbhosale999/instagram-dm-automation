@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "instagram-dm-bot",
+  "main": "src/cloudflare.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Public address: https://instagram-dm-bot.<your account subdomain>.workers.dev
+  // Pick a neutral subdomain first (Cloudflare dashboard > Workers & Pages > Subdomain): people and Meta see it.
+  // Per-version preview addresses stay off.
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // One Durable Object holds the SQLite database, the send queue and its alarm.
+  "durable_objects": {
+    "bindings": [{ "name": "BOT", "class_name": "BotDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BotDO"] }],
+
+  // Every 5 minutes: backup comment poll + token refresh check (refreshes weekly).
+  "triggers": { "crons": ["*/5 * * * *"] },
+
+  // Plain settings. Secrets (IG_APP_SECRET, WEBHOOK_VERIFY_TOKEN, IG_ACCESS_TOKEN, ADMIN_PASSWORD)
+  // go in with `npx wrangler secret put <NAME>`, and in .dev.vars for local runs.
+  "vars": {
+    "DRY_RUN": "true",
+    "LOGIN_MODE": "unified",
+    "MAX_SENDS_PER_HOUR": "200",
+    "GRAPH_API_VERSION": "v24.0",
+    "POLL_INTERVAL_MINUTES": "5",
+    "POLL_MEDIA_LIMIT": "10",
+    "ADMIN_USER": "admin",
+    "BUSINESS_NAME": "Our business",
+    "CONTACT_EMAIL": ""
+  },
+
+  "observability": { "enabled": true }
+}

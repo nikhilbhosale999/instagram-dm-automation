@@ -1,0 +1,57 @@
+{
+  "stopKeywords": [
+    "stop",
+    "unsubscribe"
+  ],
+  "humanKeywords": [
+    "human",
+    "agent",
+    "talk to a person"
+  ],
+  "stopReply": "Done. You won't get automated messages from us anymore. Send START to turn them back on.",
+  "humanReply": "Got it. Someone from our team will reply here soon.",
+  "flows": [
+    {
+      "id": "guide",
+      "name": "Example: free guide (edit me, then switch on)",
+      "enabled": false,
+      "triggers": {
+        "commentKeywords": [
+          "guide"
+        ],
+        "dmKeywords": [
+          "guide"
+        ],
+        "match": "word",
+        "mediaIds": []
+      },
+      "start": "opener",
+      "publicReplies": [
+        "Sent you a DM 📩",
+        "Sent you a DM, check your inbox 📩",
+        "Sent you a DM 🙌"
+      ],
+      "fallbackPublicReply": "Hey! Send us a DM with the word GUIDE and we'll share it there 🙌",
+      "steps": {
+        "opener": {
+          "text": "Hey {username|there}! Thanks for commenting 😊\n\nTap the button below and I'll send you the guide right away.\n\n(Automated reply. Send HUMAN to reach me.)",
+          "buttons": [
+            {
+              "title": "Send me the guide",
+              "next": "deliver"
+            }
+          ]
+        },
+        "deliver": {
+          "text": "Here you go, {first_name|there}! Tap below to open the guide 👇",
+          "buttons": [
+            {
+              "title": "Open the guide",
+              "url": "https://example.com/your-guide"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
