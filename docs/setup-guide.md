@@ -249,10 +249,12 @@ Your bot needs four secret values. You type them into a private file on your com
 **5.1 Prompt to give Claude:**
 
 ```text
-Create the secrets file for my Instagram DM bot and open it so I can fill it in. Don't read or show me the values after I fill it in.
+Run "npm run secrets:init" for my Instagram DM bot and open the .secrets.env file so I can fill it in. Don't read or show me the values.
 ```
 
-**5.2 Fill in the file.** Paste each value right after the `=` sign, with no spaces and no quotes:
+This creates the file and already fills in **WEBHOOK_VERIFY_TOKEN** and **ADMIN_PASSWORD** with strong random values.
+
+**5.2 Fill in the file.** Paste **IG_APP_SECRET** and **IG_ACCESS_TOKEN** right after their `=` signs, with no spaces and no quotes. Copy **ADMIN_PASSWORD** into your password manager. The file looks like this:
 
 ```
 WEBHOOK_VERIFY_TOKEN=your-made-up-verify-token
